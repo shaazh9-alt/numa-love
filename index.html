@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.container { z-index: 2; padding: 25px; }
+.hidden { display: none; }
+
+h1 { font-size: 34px; margin-bottom: 15px; }
+h2 { font-size: 22px; font-weight: normal; }
+p { font-size: 20px; line-height: 1.6; }
+
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  margin: 10px;
+  cursor: pointer;
+  background: white;
+  color: #ff2f6e;
+  font-weight: bold;
+}
+
+button.opened { background: #ffe1ec; }
+
+#noBtn {
+  background: black;
+  color: white;
+  position: absolute;
+}
+
+.floating {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* First page styling */
+.loveIntro h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: #fff5c3;
+  text-shadow: 0 0 15px rgba(255,215,0,0.8);
+}
+
+.nameGlow {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  color: white;
+  text-shadow: 0 0 20px rgba(255,255,255,0.9);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4c0bbf2e1f.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div class="container loveIntro" id="question">
+  <h1>Hey My Love</h1>
+  <h2>You are my comfort, my peace, my everything 🌸</h2>
+  <div class="nameGlow">Numa</div>
+  <h2>Will you be my Valentine? ❤️</h2>
+  <button onclick="startLove()">YES, ALWAYS 💕</button>
+  <button id="noBtn">NO 💔</button>
+</div>
+
+<!-- LOVE -->
+<div class="container hidden" id="love">
+  <h1>I KNEW YOU LOVE ME 😘💐</h1>
+  <p>
+    Baby, I love you sooo much 🥺❤️<br><br>
+    You belong to me forever.
+    Valentine’s Day is not our thing,
+    because for us every day feels like Valentine’s Day.
+    I made this just to tell you
+    how deeply I love you
+    and how badly I wanted to make you happy 💕
+  </p>
+  <button onclick="startFlowerGame()">Something cute 🌸</button>
+</div>
+
+<!-- FLOWER GAME -->
+<div class="container hidden" id="flowerGame">
+  <h1>Bloom the Flowers 🌸</h1>
+  <p>Touch them gently, my love</p>
+  <h2><span id="flowerCount">0</span> / 5</h2>
+</div>
+
+<!-- CHOICES -->
+<div class="container hidden" id="choices">
+  <h1>Open all of them, my heart 💖</h1>
+  <button onclick="openStory('start', this)">💌 Our Beginning</button>
+  <button onclick="openStory('promise', this)">🌙 My Promise</button>
+  <button onclick="openStory('future', this)">🏡 Our Future</button>
+
+  <div id="continueBox" class="hidden">
+    <button onclick="go('final')">Continue ❤️</button>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="container hidden" id="storyBox">
+  <p id="storyText"></p>
+  <button onclick="go('choices')">Go back 💕</button>
+</div>
+
+<!-- FINAL -->
+<div class="container hidden" id="final">
+  <h1>My Forever ❤️</h1>
+  <p>
+    On April 16, 2023, we started texting.
+    From that day till today,
+    I have always loved you and I always will.<br><br>
+    Insha Allah one day I will come to your house,
+    hold your hand proudly,
+    and choose you forever 🫶
+  </p>
+  <button onclick="go('dua')">One more thing 🤲</button>
+</div>
+
+<!-- DUA (UPDATED ❤️) -->
+<div class="container hidden" id="dua">
+  <h1>A Dua For Us 🤲</h1>
+  <p>
+    Ya Allah, I don’t want anyone else in my life but her.<br><br>
+    Place love for her deeply in my heart
+    and place love for me gently in hers.
+    Choose us for each other
+    and bind our hearts in a way
+    that nothing can break.<br><br>
+    Make our journey easy, halal, and full of barakah,
+    and let us be each other’s forever ❤️
+  </p>
+  <button onclick="go('proposal')">My Dream 💍</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="container hidden" id="proposal">
+  <h1>One Day… 💍</h1>
+  <p>
+    One day, Insha Allah,
+    I will stand in front of you,
+    ask for your hand with respect,
+    and choose you in front of everyone.<br><br>
+    Because my love,
+    you are not just my Valentine…
+    you are my forever ❤️
+  </p>
+</div>
+
+<script>
+function startLove() {
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.4;
+  music.play();
+  go('love');
+}
+
+const emojis = ["❤️","🌸","🌹","💐","🌺"];
+setInterval(() => {
+  const el = document.createElement("div");
+  el.className = "floating";
+  el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 6000);
+}, 350);
+
+function go(id) {
+  document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+function moveNo() {
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+let flowers = 0;
+function startFlowerGame() {
+  go('flowerGame');
+  flowers = 0;
+  document.getElementById("flowerCount").innerText = flowers;
+
+  const interval = setInterval(() => {
+    const f = document.createElement("div");
+    f.innerHTML = "🌸";
+    f.style.position = "absolute";
+    f.style.fontSize = "36px";
+    f.style.left = Math.random() * 85 + "vw";
+    f.style.top = Math.random() * 75 + "vh";
+    document.body.appendChild(f);
+
+    f.onclick = () => {
+      flowers++;
+      document.getElementById("flowerCount").innerText = flowers;
+      f.remove();
+      if (flowers >= 5) {
+        clearInterval(interval);
+        setTimeout(() => go('choices'), 800);
+      }
+    };
+
+    setTimeout(() => f.remove(), 4000);
+  }, 1200);
+}
+
+const opened = { start:false, promise:false, future:false };
+const stories = {
+  start:"On April 16, 2023, we started texting and you slowly became my everything.",
+  promise:"I promise Insha Allah one day I will come to your house, ask for your hand with respect, and love you forever.",
+  future:"Babe, I see you in my future — growing together, loving each other, choosing each other always."
+};
+
+function openStory(key, btn) {
+  opened[key] = true;
+  btn.classList.add("opened");
+  btn.innerText = "Opened 💕";
+  document.getElementById("storyText").innerText = stories[key];
+  go('storyBox');
+
+  if (opened.start && opened.promise && opened.future) {
+    document.getElementById("continueBox").classList.remove("hidden");
+  }
+}
+</script>
+
+</body>
+</html>
